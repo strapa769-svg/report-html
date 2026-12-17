@@ -1,135 +1,34 @@
-name
-:
-Report Tecnico Su Richiesta
+name: Report Tecnico Su Richiesta
 
-Copy path
+on:
+  workflow_dispatch:
 
-on
-:
+permissions:
+  contents: write
+  actions: write
 
-Copy path
-workflow_dispatch
-:
-null
+jobs:
+  esegui-report:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Scarica codice
+        uses: actions/checkout@v4
 
-Copy path
+      - name: Imposta Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
 
-permissions
-:
+      - name: Installa librerie
+        run: pip install yfinance pytz
 
-Copy path
-contents
-:
-write
+      - name: Genera pagina HTML
+        run: python report.py
 
-Copy path
-actions
-:
-write
-
-Copy path
-
-jobs
-:
-
-Copy path
-
-esegui-report
-:
-
-Copy path
-runs-on
-:
-ubuntu-latest
-
-Copy path
-
-steps
-:
-
-Copy path
-
-0
-:
-
-Copy path
-name
-:
-Scarica codice
-
-Copy path
-uses
-:
-actions/checkout@v4
-
-Copy path
-
-1
-:
-
-Copy path
-name
-:
-Imposta Python
-
-Copy path
-uses
-:
-actions/setup-python@v5
-
-Copy path
-
-with
-:
-
-Copy path
-python-version
-:
-3.11
-
-Copy path
-
-2
-:
-
-Copy path
-name
-:
-Installa librerie
-
-Copy path
-run
-:
-pip install yfinance pytz
-
-Copy path
-
-3
-:
-
-Copy path
-name
-:
-Genera pagina HTML
-
-Copy path
-run
-:
-python report.py
-
-Copy path
-
-4
-:
-
-Copy path
-name
-:
-Pubblica pagina aggiornata
-
-Copy path
-run
-:
-git config --local user.email "action@github.com" git config --local user.name "GitHub Action" git add docs/index.html git diff --staged --quiet || git commit -m "Aggiorna report HTML" git push
-
-Copy path
+      - name: Pubblica pagina aggiornata
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add docs/index.html
+          git diff --staged --quiet || git commit -m "Aggiorna report HTML"
+          git push
