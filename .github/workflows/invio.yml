@@ -1,0 +1,33 @@
+name: Report Tecnico Su Richiesta
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  esegui-report:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Scarica codice
+        uses: actions/checkout@v4
+
+      - name: Imposta Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Installa librerie
+        run: pip install yfinance pytz
+
+      - name: Genera pagina HTML
+        run: python report.py
+
+      - name: Pubblica pagina aggiornata
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add docs/index.html
+          git diff --staged --quiet || git commit -m "Aggiorna report HTML"
+          git push
