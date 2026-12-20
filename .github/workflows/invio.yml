@@ -2,7 +2,8 @@ name: Report Tecnico Su Richiesta
 
 on:
   workflow_dispatch:
-
+  schedule:
+    - cron: '15 9,12,15,18,21 * * 1-5'
 permissions:
   contents: write
   actions: write
